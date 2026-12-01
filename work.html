@@ -83,6 +83,7 @@
 <script>
 // 작업 목록 — 새 작업은 여기 한 줄씩 추가 (img/work/ 에 그림 넣기)
 const CAT = { poster: '포스터', print: '인쇄물·편집', brand: '로고·BI', slide: '발표자료', channel: '채널·SNS', video: '영상', event: '행사·현장', system: 'AI 업무 시스템' };
+const RATIO = {"indiegame.jpg": "777/1100", "joshua_grammar.jpg": "1100/619", "joshua_poster.jpg": "560/700", "joshua_words.jpg": "1100/388", "kpbn.jpg": "842/595", "kpbn_bi.jpg": "1100/733", "moha.jpg": "827/1100", "mu_bookconcert.jpg": "880/1100", "mu_brandium_kit.jpg": "870/545", "mu_cert.jpg": "870/545", "mu_itsbranding.jpg": "1100/736", "mu_koca.jpg": "880/1100", "mu_newyear.jpg": "880/1100", "mu_opera2025.jpg": "778/1100", "mu_starday.jpg": "778/1100", "mu_stn.jpg": "1100/461", "n00.jpg": "1100/1232", "n01.jpg": "1100/1058", "n03.jpg": "1100/1238", "n05.jpg": "1100/1004", "n07.jpg": "1100/1166", "n08.jpg": "1100/1380", "n10.jpg": "1100/582", "n18.jpg": "1100/411", "n22.jpg": "1100/1220", "n23.jpg": "1100/1479", "n24.jpg": "1100/618", "n25.jpg": "1100/795", "n26.jpg": "1100/1250", "n27.jpg": "1100/1479", "n31.jpg": "1100/575", "n32.jpg": "1100/800", "n33.jpg": "1100/858", "n34.jpg": "1100/800", "n35.jpg": "1100/1262", "n37.jpg": "1100/914", "n39.jpg": "1100/1192", "n42.jpg": "1100/1298", "n44.jpg": "1100/1202", "n45.jpg": "1100/659", "n47.jpg": "1100/1021", "name_value.jpg": "1100/623", "onsaemi.jpg": "700/193", "opera.jpg": "761/1100", "p_agent_detail.jpg": "1200/832", "p_aipbi_logo.jpg": "566/1200", "p_aiworkshop.jpg": "862/1200", "p_bggu.jpg": "1200/440", "p_brandium_logo.jpg": "1134/567", "p_brandme.jpg": "1200/751", "p_chulyuk.jpg": "1200/940", "p_disco.jpg": "932/1200", "p_lecturetrend.jpg": "675/1200", "p_namevalue_party.jpg": "849/1200", "p_stn_inside.jpg": "960/1200", "p_wanju_forum_posters.jpg": "1200/852", "p_weeple.jpg": "1200/675", "personal_os.jpg": "1100/578", "saemaul_logo.jpg": "1049/1100", "songrim.jpg": "491/700", "wanju_class.jpg": "495/700", "wanju_forum.jpg": "1100/734"};
 const WORK = [
   { img: "n22.jpg", t: "2025 브랜드성장캠퍼스 · 토크스테이션", c: "토크스테이션", y: "2025", cat: ["poster", "channel"],
     dig: "영어 스피킹 브랜드와 함께한 5주 브랜드 성장 과정. 성과 별이 뜨는 메인 비주얼 하나로 모집 포스터·강사 카드·강의 화면까지 이어 갔습니다.",
@@ -262,7 +263,7 @@ const tagHtml = (cs) => '<div class="tags">' + cs.map((k) => `<span class="t-${k
 WORK.forEach((w, i) => {
   const d = document.createElement('article'); d.className = 'w rv'; d.dataset.cat = w.cat.join(' ');
   if (w.r) d.style.setProperty('--r', w.r);
-  d.innerHTML = `<div class="im"><img loading="lazy" src="img/work/${w.img}" alt=""><span class="num">${String(i + 1).padStart(2, '0')}</span></div><div class="meta"><h3></h3><p class="cl"></p>${tagHtml(w.cat)}</div>`;
+  d.innerHTML = `<div class="im"><img loading="lazy" src="img/work/${w.img}" alt="" style="aspect-ratio:${RATIO[w.img] || '4/3'}"><span class="num">${String(i + 1).padStart(2, '0')}</span></div><div class="meta"><h3></h3><p class="cl"></p>${tagHtml(w.cat)}</div>`;
   d.querySelector('h3').textContent = w.t; d.querySelector('.cl').textContent = w.c + (w.y ? ' · ' + w.y : '');
   d.onclick = () => openCase(w);
   grid.append(d);
@@ -275,7 +276,19 @@ function lay(force) {
   if (n === NC && force === false) return; NC = n;
   grid.classList.add('mz'); grid.innerHTML = '';
   const cols = [...Array(n)].map(() => { const c = document.createElement('div'); c.className = 'col'; grid.append(c); return c; });
-  ALL.filter((e) => !e.classList.contains('hide')).forEach((e, i) => cols[i % n].append(e));
+  // 12/2 대표님: 줄 끝이 들쭉날쭉하지 않게 — 순서대로 가장 짧은 줄에 넣기(그림 비율로 높이를 미리 잡아 둠)
+  const vis = ALL.filter((e) => !e.classList.contains('hide'));
+  vis.forEach((e) => cols[0].append(e));   // 높이 재기 (그림 비율로 미리 잡혀 있음)
+  const H = new Map(vis.map((e) => { const st = getComputedStyle(e); return [e, e.offsetHeight + parseFloat(st.marginTop) + parseFloat(st.marginBottom)]; }));
+  const h = Array(n).fill(0), put = (e) => { let k = 0; for (let j = 1; j < n; j++) if (h[j] < h[k] - 2) k = j; h[k] += H.get(e); return k; };
+  // 순서대로 가장 짧은 줄에 넣되, 끝의 몇 장은 줄 끝이 가장 고르게 맞는 순서를 골라 넣음 (12/2 대표님: 맨 아래 하나만 튀어나오지 않게)
+  const K = n > 1 ? Math.min(6, vis.length) : 0, head = vis.slice(0, vis.length - K), tail = vis.slice(vis.length - K);
+  const where = new Map(); head.forEach((e) => where.set(e, put(e)));
+  const base = h.slice(); let best = null, bestS = Infinity;
+  const perm = (a, l = 0) => { if (l === a.length) { const hh = base.slice(), w = []; a.forEach((e) => { let k = 0; for (let j = 1; j < n; j++) if (hh[j] < hh[k] - 2) k = j; hh[k] += H.get(e); w.push(k); }); const s = Math.max(...hh) - Math.min(...hh); if (s < bestS - 1) { bestS = s; best = a.map((e, i) => [e, w[i]]); } return; } for (let i = l; i < a.length; i++) { [a[l], a[i]] = [a[i], a[l]]; perm(a, l + 1); [a[l], a[i]] = [a[i], a[l]]; } };
+  if (K) perm(tail.slice()); else tail.forEach((e) => where.set(e, put(e)));
+  if (best) best.forEach(([e, k]) => where.set(e, k));
+  [...head, ...(best ? best.map(([e]) => e) : tail)].forEach((e) => cols[where.get(e)].append(e));
 }
 lay(); addEventListener('resize', () => lay(false));
 // 필터
