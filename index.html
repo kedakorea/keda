@@ -59,7 +59,7 @@ header .hlogo{display:block;line-height:0}header .hlogo img{height:32px;width:au
 <section class="dig"><div class="stage" id="stage">
  <div class="sub"><span>Creative Brand Works — Incheon, Korea</span><span>브랜드가 보이고, 움직이게 합니다</span></div>
  <img class="logo" src="img/keda_w.png" alt="keda">
- <h1 class="slogan">We <i>Dig</i> Your Brand.<small>브랜드를 캐다 — 이미 있던 가치를, 꺼내 닦습니다</small></h1>
+ <h1 class="slogan">We <i>Dig</i> Your Brand.<small>브랜드가 보이고, 움직이게 하는 크리에이티브 브랜드 웍스</small></h1>
 
  <div class="card m" style="background:var(--lime)" data-x="6" data-y="54" data-r="-7">보이지 않던 가치를,<br>꺼냅니다.<em>Unearth</em></div>
  <div class="card s" data-x="27" data-y="50" data-r="5"><svg viewBox="0 0 220 220"><defs><path id="st1" d="M110 110 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"/></defs>
@@ -87,6 +87,33 @@ header .hlogo{display:block;line-height:0}header .hlogo img{height:32px;width:au
  <p class="hint"><i></i>카드를 치워 보세요 · drag &amp; dig</p>
 </div></section>
 
+<section class="wwd" id="what">
+ <span class="wl"><i></i>Creative Brand Works</span>
+ <h2>브랜드가 보이고, <em>움직이게</em> 하는<br>크리에이티브 브랜드 웍스</h2>
+ <p class="wlead">캐다는 숨은 가치를 캐내 디자인하고, 퍼스널 OS로 일하게 합니다.</p>
+ <div class="wgrid">
+  <a class="wc" href="work.html" style="--c:var(--lime)"><span class="wn">01</span><b>BRAND DESIGN</b><strong>브랜드를 보이게</strong><p>로고·명함부터 회사소개서·가이드북, 발표자료와 행사 홍보물까지 — 회사의 얼굴을 디자이너가 직접 만듭니다.</p><span class="wgo">작업 보기 →</span></a>
+  <a class="wc" href="work.html" style="--c:var(--coral)"><span class="wn">02</span><b>VISUAL CONTENT</b><strong>브랜드를 알리게</strong><p>카드뉴스·영상·썸네일, 인스타그램·블로그·유튜브 채널까지 — 매주 올라가는 콘텐츠로 브랜드를 굴립니다.</p><span class="wgo">작업 보기 →</span></a>
+  <a class="wc" href="https://mybrandium.com/" target="_blank" rel="noopener" style="--c:var(--sky)"><span class="wn">03</span><b>AI WORK SYSTEM</b><strong>회사를 일하게</strong><p>브랜디움 퍼스널 OS — 대표님 회사의 일을 부서로 나눠, 대표님 방식대로 처리하는 업무 시스템을 대표님 컴퓨터에 짓습니다.</p><span class="wgo">BRAND!UM 보기 ↗</span></a>
+ </div>
+</section>
+<style>
+.wwd{max-width:1240px;margin:0 auto;padding:14vh 34px 8vh;word-break:keep-all}
+.wwd .wl{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--cream);opacity:.75}
+.wwd .wl i{width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.wwd h2{font-size:clamp(30px,4.4vw,64px);font-weight:800;line-height:1.22;letter-spacing:-.025em;margin:22px 0 0;color:var(--cream)}
+.wwd h2 em{font-style:normal;color:var(--lime)}
+.wwd .wlead{font-size:clamp(17px,1.6vw,22px);color:var(--cream);opacity:.82;margin:22px 0 0;line-height:1.6}
+.wwd .wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.wwd .wc{display:flex;flex-direction:column;gap:10px;padding:30px 28px 26px;border-radius:22px;background:var(--c);color:var(--soil);text-decoration:none;transition:transform .25s,box-shadow .25s;box-shadow:0 0 0 2px var(--soil) inset}
+.wwd .wc:hover{transform:translateY(-6px) rotate(-.6deg)}
+.wwd .wn{font:italic 30px 'Instrument Serif',serif;opacity:.7}
+.wwd .wc b{font-size:15px;letter-spacing:.16em}
+.wwd .wc strong{font-size:clamp(24px,2.2vw,32px);font-weight:900;letter-spacing:-.02em}
+.wwd .wc p{font-size:16px;line-height:1.65;margin:4px 0 0;flex:1}
+.wwd .wgo{font-weight:800;font-size:15px;margin-top:12px}
+@media(max-width:860px){.wwd .wgrid{grid-template-columns:1fr}.wwd{padding:10vh 22px 6vh}}
+</style>
 <section class="vs" id="why">
  <div class="vw">
   <p class="vlab">Why keda</p>
@@ -220,7 +247,7 @@ show('site');
 })();
 </script>
 
-<section class="after"><p>브랜드의 가치는 이미 거기 있습니다.<br>다만 <span>보이지 않을 뿐.</span><br>캐다는 그걸 찾아서, 꺼내고, 닦습니다.</p><div class="go"><a href="work.html">캐낸 것들 보기 →</a><a href="about.html" class="g">캐다 알아보기</a></div></section>
+<section class="after"><p>브랜드의 가치는 이미 거기 있습니다.<br>다만 <span>보이지 않을 뿐.</span><br>캐다는 그걸 찾아서, 꺼내고, 닦습니다.<br>그리고 <span>움직이게</span> 합니다.</p><div class="go"><a href="work.html">캐낸 것들 보기 →</a><a href="about.html" class="g">캐다 알아보기</a></div></section>
 
 <footer><span>© 2026 keda Co., Ltd. — We Dig Your Brand</span><span class="fl">Creative Brand Works · Incheon, Korea<span class="snl"><a class="sn" href="https://www.instagram.com/wedigkeda/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a><a class="sn" href="https://blog.naver.com/kedakorea" target="_blank" rel="noopener" aria-label="Naver Blog" title="Naver Blog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 15.5v-7l7 7v-7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="sn" href="https://www.youtube.com/@bkkutv" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a><a class="sn" href="https://pf.kakao.com/_gMxogd" target="_blank" rel="noopener" aria-label="KakaoTalk" title="KakaoTalk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7 4 3 7.1 3 11c0 2.4 1.6 4.6 4 5.8l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.5.1.9.1 1.4.1 5 0 9-3.1 9-7S17 4 12 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a></span></span></footer><style>.snl{display:inline-flex;gap:14px;align-items:center;margin-left:18px;vertical-align:middle}.snl .sn{display:inline-flex;width:26px;height:26px;color:inherit;opacity:.85;margin:0!important;transition:opacity .2s,transform .2s}.snl .sn:hover{opacity:1;transform:translateY(-2px);text-decoration:none!important}.snl .sn svg{width:100%;height:100%}.snr{display:flex;justify-content:center;gap:22px;margin:22px 0 4px}.snr .sn{display:inline-flex;width:34px;height:34px;color:inherit;opacity:.8;transition:opacity .2s,transform .2s}.snr .sn:hover{opacity:1;transform:translateY(-2px)}.snr .sn svg{width:100%;height:100%}@media(max-width:700px){.snl{margin-left:0;margin-top:10px;display:flex}}</style>
 <style>footer{border-top:1px solid rgba(255,255,255,.12);padding:40px 34px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;opacity:.6;position:relative;z-index:2}@media(max-width:700px){footer{padding:28px 18px}}footer .fl a{color:inherit;text-decoration:none;margin-left:16px}footer .fl a:hover{text-decoration:underline}</style>
