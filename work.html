@@ -32,7 +32,7 @@
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .tags span{font-size:11.5px;font-weight:800;letter-spacing:.06em;padding:5px 10px;border-radius:999px;color:var(--soil)}
 .t-design{background:var(--lime)}.t-poster{background:var(--lime)}.t-print{background:var(--sand)}.t-brand{background:var(--cream)}.t-slide{background:var(--sky)}.t-video{background:var(--coral)}.t-system{background:var(--lime)}.t-content{background:var(--coral)}.t-channel{background:var(--sky)}.t-event{background:var(--sand)}
-.w.hide{display:none}
+.w.hide{display:none}.grid.mz{columns:auto;display:flex;gap:22px;align-items:flex-start}.grid.mz>.col{flex:1;min-width:0}
 /* 상세 */
 .veil{position:fixed;inset:0;background:rgba(10,7,5,.78);backdrop-filter:blur(6px);z-index:80;display:none;align-items:center;justify-content:center;padding:30px}
 .veil.on{display:flex}
@@ -84,58 +84,81 @@
 // 작업 목록 — 새 작업은 여기 한 줄씩 추가 (img/work/ 에 그림 넣기)
 const CAT = { poster: '포스터', print: '인쇄물·편집', brand: '로고·BI', slide: '발표자료', channel: '채널·SNS', video: '영상', event: '행사·현장', system: 'AI 업무 시스템' };
 const WORK = [
-  // ── 2026-12-01 회사소개서 포트폴리오에서 옮김 (보드 그림 img/work/nXX.jpg)
-  { img: "n00.jpg", t: "현장개선 가치제안 가이드북", c: "한국동서발전 동해발전본부", y: "2026. 11", cat: ["print"],
-    dig: "현장 직원들의 개선 제안을 누구나 따라 쓸 수 있는 실전 가이드로 묶었습니다. 원고 정리부터 표·도식화, 인쇄 사양까지 한 번에 진행했습니다.",
-    made: "92쪽 가이드북 기획·편집 디자인, 표지·인덱스탭, 발간사, 인쇄 사양" },
-  { img: "n01.jpg", t: "품질분임조 경진대회 발표자료 PPT", c: "부산교통공사", y: "2026. 08", cat: ["slide"],
-    dig: "복잡한 기술 데이터와 성과 지표를 청중이 이해하기 쉽게 시각화하고, 애니메이션으로 발표 흐름을 살렸습니다.",
-    made: "발표 PPT 124장·문집 기획·디자인, 데이터 시각화, 애니메이션" },
-  { img: "n05.jpg", t: "완주 AI Growth Summit 2차 포럼 「ACT」", c: "특별한 완주 프로젝트", y: "2026. 11", cat: ["poster", "event"],
-    dig: "1차의 질문(ASK)을 실행(ACT)으로 잇는 두 번째 포럼. 같은 시스템 위에 색과 메시지만 바꿔 시리즈로 읽히게 했습니다.",
-    made: "X배너 4종, 실내 현수막, 응원타올, 사전신청 폼·QR, 큐카드·큐시트, 만족도 조사, 현장 운영" },
+  { img: "n22.jpg", t: "2025 브랜드성장캠퍼스 · 토크스테이션", c: "토크스테이션", y: "2025", cat: ["poster", "channel"],
+    dig: "영어 스피킹 브랜드와 함께한 5주 브랜드 성장 과정. 성과 별이 뜨는 메인 비주얼 하나로 모집 포스터·강사 카드·강의 화면까지 이어 갔습니다.",
+    made: "브랜드성장캠퍼스 메인 비주얼·모집 포스터, 강사별 카드뉴스, 강의 PPT·줌 배경, 라이브컨넥션 피에스타 포스터, FAB 워크숍 비주얼" },
+  { img: "n32.jpg", t: "누리프렌즈 카페 채널 운영", c: "누리플러스", y: "2025", cat: ["channel", "brand"],
+    dig: "캐릭터 카페의 귀여움을 메뉴판·이벤트·카드뉴스까지 이어, 매주 올라가는 채널 콘텐츠로 운영했습니다.",
+    made: "카페 로고·캐릭터, 메뉴판, 어린이날 이벤트, 카드뉴스, 「누리프렌즈 탐험대」 콜라보 비주얼(키키박스 × 누리프렌즈 × 캐다)" },
   { img: "n07.jpg", t: "K-DEX 2026 전시 부스 그래픽", c: "골드밴", y: "2026. 11", cat: ["event"],
     dig: "방산 전시장에서 멀리서도 회사가 보이도록, 정면·측면·후면 그래픽을 하나의 레드 시스템으로 설계하고 인쇄용 파일까지 완성했습니다.",
     made: "6부스 그래픽 9종(2,900×3,000 외)·목업·인쇄용 벡터 파일, 로고 벡터 복원" },
+  { img: "n05.jpg", t: "완주 AI Growth Summit 2차 포럼 「ACT」", c: "특별한 완주 프로젝트", y: "2026. 11", cat: ["poster", "event"],
+    dig: "1차의 질문(ASK)을 실행(ACT)으로 잇는 두 번째 포럼. 같은 시스템 위에 색과 메시지만 바꿔 시리즈로 읽히게 했습니다.",
+    made: "X배너 4종, 실내 현수막, 응원타올, 사전신청 폼·QR, 큐카드·큐시트, 만족도 조사, 현장 운영" },
+  { img: 'indiegame.jpg', t: 'AI 써먹는 인디게임 챌린지 2026', c: '경기콘텐츠진흥원', y: 2026, cat: ['poster', 'event'], r: '.8deg',
+    dig: 'AI로 게임을 만드는 해커톤 — 도트 게임 화면처럼, 보는 순간 참가 버튼을 누르고 싶게.',
+    made: '행사 포스터, X배너, 현수막, 홍보물 일체.' },
+  { img: "n25.jpg", t: "국민독서문화진흥회 2025 책 읽는 대한민국", c: "(사)국민독서문화진흥회", y: "2025", cat: ["poster", "event"],
+    dig: "전국 독서 대회와 시상식, 군 독서경영대학까지 — 한 해의 독서 캠페인을 같은 품격의 금빛 톤으로 이어 갔습니다.",
+    made: "법인 포스터, 「책 읽는 대한민국」 시상식 인쇄물, 독서경영대학 교재·PPT, 북토크·북콘서트 홍보물" },
+  { img: "n33.jpg", t: "아이엠젤리 채널 운영", c: "아이엠젤리 (IAMJELLY)", y: "2024 – 2025", cat: ["channel"],
+    dig: "과일젤리 브랜드의 달콤함을 계절별 콘텐츠와 팝업·기프트 홍보물로 — 채널 아트부터 정기 콘텐츠까지 함께 운영했습니다.",
+    made: "인스타그램·블로그 정기 콘텐츠, 리뷰 카드뉴스, 기프트 시리즈, 팝업 홍보물, 영상 공모전, 유튜브 채널 아트, 신세계 전단" },
+  { img: 'p_lecturetrend.jpg', t: '『강의 트렌드 2026』 특강 & 출간기념회', c: 'MU · 집필진 12인', y: 2025, cat: ['poster', 'event'],
+    dig: '열두 명의 강사가 한 화면에 — 그래도 복잡하지 않게.',
+    made: '디지털 배너, 행사 홍보물.' },
   { img: "n08.jpg", t: "안동 3개 대학 통합 워크숍", c: "국립경국대학교 (안동 3개 대학 연합)", y: "2026. 11", cat: ["event", "print"],
     dig: "유학생을 위한 2박 3일 워크숍. 세 대학 로고를 한 줄로 정렬한 메인 현수막부터, 방·차량 번호가 들어간 참가자 명찰과 현장 안내 화면까지 모두 만들었습니다.",
     made: "메인 현수막, X배너, 교육 프로그램 현수막 4종, 외부활동 현수막 3종, 명찰 84명(앞·뒤 시간표), 조 편성·방 배정 화면, 만족도 조사" },
+  { img: 'n03.jpg', t: '2026 인천송림 소공인 성과보고대회', c: '인천송림 소공인특화지원센터', y: 2026, cat: ['event', 'poster'],
+    dig: '한 해 동안 센터와 소공인이 함께 만든 성과를, 하루의 무대에서 한눈에 보여 줘야 했습니다.',
+    made: '웹초대장·초대장, 식순지, 로비 화면·스탠딩 LED·엘리베이터 DID, 명패·명찰, 큐시트·대본, 현장 운영, 성과 영상.' },
+  { img: 'p_wanju_forum_posters.jpg', t: '완주 AI Growth Summit — 포스터 & 연사 시리즈', c: '특별한 완주 프로젝트', y: 2026, cat: ['poster', 'event'],
+    dig: '“ASK: What’s Next?” — 미래를 묻는 포럼의 질문을 빛나는 오브제 하나로.',
+    made: '메인 포스터, 연사별 포스터 4종, 현수막·자료집으로 확장.' },
+  { img: "n00.jpg", t: "현장개선 가치제안 가이드북", c: "한국동서발전 동해발전본부", y: "2026. 11", cat: ["print"],
+    dig: "현장 직원들의 개선 제안을 누구나 따라 쓸 수 있는 실전 가이드로 묶었습니다. 원고 정리부터 표·도식화, 인쇄 사양까지 한 번에 진행했습니다.",
+    made: "92쪽 가이드북 기획·편집 디자인, 표지·인덱스탭, 발간사, 인쇄 사양" },
+  { img: 'opera.jpg', t: '2024 「환대」 공연 포스터 & 협찬 제안서', c: '글로벌오페라단 · 한국입양어린이합창단', y: 2024, cat: ['poster', 'print'],
+    dig: '한국 가곡과 오페라가 만나는 무대 — 기와 지붕 위로 번지는 붓의 결로 ‘환대’의 온도를 그렸습니다.',
+    made: '메인 포스터, 공연 리플렛, 협찬 제안서. 2023~2025 시즌 연속 작업.' },
+  { img: "n27.jpg", t: "조연심의 당신브랜드연구소", c: "MU · 조연심 대표", y: "운영 중", cat: ["channel", "video"],
+    dig: "퍼스널 브랜딩 15년 지식을 담은 유튜브 채널. 주제마다 한눈에 클릭하고 싶은 썸네일 체계로 꾸준히 운영하고 있습니다.",
+    made: "채널 기획, 썸네일·채널 아트, 쇼츠, 편집, 업로드·운영" },
+  { img: 'p_disco.jpg', t: '「엄마는 디스코왕」 배우 오디션 공고', c: '공연 기획사', y: '', cat: ['poster'], r: '.8deg',
+    dig: '1990년대 디스코 감성을 핑크·네온과 레트로 TV로 소환.',
+    made: '오디션 공고 상세페이지, SNS 이미지.' },
+  { img: "n34.jpg", t: "브랜디움 인스타그램 정기 콘텐츠", c: "BRANDiUM (@brandium__official)", y: "2026 · 평일 매일", cat: ["channel"],
+    dig: "평일 오전 9시마다 컨펌된 콘텐츠가 올라가는 정기 운영 체계. 같은 편은 블로그에도 풀어 쓴 글로 함께 쌓아, 한 번 만든 콘텐츠가 두 채널에서 일합니다.",
+    made: "주제 기획, 카드뉴스·모션 카드뉴스·릴스, BGM, 예약 게시, 네이버 블로그 동시 발행" },
   { img: "n10.jpg", t: "모두의 창업 2기 교육 운영 디자인", c: "경기콘텐츠진흥원 · 캘커타커뮤니케이션", y: "2026. 10–11", cat: ["event", "poster"],
     dig: "온·오프라인으로 함께 진행된 창업 교육. 현장 배너와 단체티, 그리고 줌 화면 속 강사 배경까지 같은 톤으로 맞췄습니다.",
     made: "X배너 2종, 단체티(물색·핫핑크) 시안·인쇄 파일, 강사별 줌 배경, 줌 장표(메인·쉬는시간·Q&A·점심)" },
   { img: "n18.jpg", t: "미래교육문화연구원 행사 · 캠페인 포스터", c: "(사)미래교육문화연구원", y: "2026. 10 – 11", cat: ["poster"],
     dig: "행사마다 하나의 장면을 정해 메인 포스터로 세우고, 같은 장면을 현수막·배너·포토월 규격으로 이어 갔습니다.",
     made: "읽걷쓰 전시회 「서해구」, 원아 모집 「BOOKING」, 「생각의 바깥」, 마음미술관 — 행사별 메인 포스터와 현수막·배너·포토월" },
-  { img: "n22.jpg", t: "2025 브랜드성장캠퍼스 · 토크스테이션", c: "토크스테이션", y: "2025", cat: ["poster", "channel"],
-    dig: "영어 스피킹 브랜드와 함께한 5주 브랜드 성장 과정. 성과 별이 뜨는 메인 비주얼 하나로 모집 포스터·강사 카드·강의 화면까지 이어 갔습니다.",
-    made: "브랜드성장캠퍼스 메인 비주얼·모집 포스터, 강사별 카드뉴스, 강의 PPT·줌 배경, 라이브컨넥션 피에스타 포스터, FAB 워크숍 비주얼" },
-  { img: "n23.jpg", t: "KT&G 관리자 세미나 발표 템플릿", c: "한국인삼공사 (via 더블티컨설팅)", y: "2026. 03", cat: ["slide"],
-    dig: "“LEAD with Insight, Disrupt with Action” — 관리자 세미나의 메시지를 표지와 연사별 강의안 화면에 일관되게 입혔습니다.",
-    made: "세미나 표지·연사별 강의안 템플릿, 쉬는 시간 화면, 진행 화면" },
+  { img: 'mu_bookconcert.jpg', t: '『멘탈디자인』 출간기념 북콘서트', c: '임주리 저자 · MU', y: 2025, cat: ['poster', 'event'],
+    dig: '책 표지의 단단한 결을 그대로 초대장으로.',
+    made: '초대 포스터, 행사 운영, 포토 후기.' },
   { img: "n24.jpg", t: "외룡구옥 브랜드 · 블로그", c: "외룡구옥 (via 더블티컨설팅)", y: "2026", cat: ["brand", "channel"],
     dig: "오래된 한옥 스테이가 가진 시간을 로고와 스토리 카드로 꺼내고, 블로그 첫 화면이 곧 예약 안내가 되도록 채널을 만들었습니다.",
     made: "로고·브랜드 스토리 카드, 이용 안내문, 하이라이트 커버, 홈페이지형 블로그 스킨(PC·모바일)" },
-  { img: "n25.jpg", t: "국민독서문화진흥회 2025 책 읽는 대한민국", c: "(사)국민독서문화진흥회", y: "2025", cat: ["poster", "event"],
-    dig: "전국 독서 대회와 시상식, 군 독서경영대학까지 — 한 해의 독서 캠페인을 같은 품격의 금빛 톤으로 이어 갔습니다.",
-    made: "법인 포스터, 「책 읽는 대한민국」 시상식 인쇄물, 독서경영대학 교재·PPT, 북토크·북콘서트 홍보물" },
+  { img: 'kpbn_bi.jpg', t: '한국퍼스널브랜딩신문 KPBN — BI', c: '한국퍼스널브랜딩신문', y: 2026, cat: ['brand', 'channel'],
+    dig: '사람의 이름값을 기록하는 매체. 신문다운 무게와 퍼스널 브랜딩의 가벼움 사이.',
+    made: '브랜드 아이덴티티(BI) 디자인, 보도자료·칼럼 콘텐츠, 인스타·블로그 채널 운영.' },
+  { img: 'p_namevalue_party.jpg', t: '『이름값 경제학』 출간기념회 포스터', c: 'MU', y: 2026, cat: ['poster', 'event'], r: '.8deg',
+    dig: '빨간 책 한 권이 초대장의 주인공.',
+    made: '출간기념회 포스터, 초대 콘텐츠.' },
+  { img: "n01.jpg", t: "품질분임조 경진대회 발표자료 PPT", c: "부산교통공사", y: "2026. 08", cat: ["slide"],
+    dig: "복잡한 기술 데이터와 성과 지표를 청중이 이해하기 쉽게 시각화하고, 애니메이션으로 발표 흐름을 살렸습니다.",
+    made: "발표 PPT 124장·문집 기획·디자인, 데이터 시각화, 애니메이션" },
   { img: "n26.jpg", t: "WORKBRIDGE 회사소개서", c: "해외인턴쉽교류센터 (워크브릿지)", y: "2025. 11", cat: ["print"],
     dig: "해외 유학생 인턴십을 잇는 회사의 사업 구조와 성과를, 장마다 한 메시지로 읽히는 소개서로 정리했습니다.",
     made: "회사소개서(21쪽) 기획·디자인" },
-  { img: "n27.jpg", t: "조연심의 당신브랜드연구소", c: "MU · 조연심 대표", y: "운영 중", cat: ["channel", "video"],
-    dig: "퍼스널 브랜딩 15년 지식을 담은 유튜브 채널. 주제마다 한눈에 클릭하고 싶은 썸네일 체계로 꾸준히 운영하고 있습니다.",
-    made: "채널 기획, 썸네일·채널 아트, 쇼츠, 편집, 업로드·운영" },
   { img: "n31.jpg", t: "전북산학융합원 블로그 채널", c: "전북산학융합원", y: "2026 · 운영 중", cat: ["channel"],
     dig: "기관의 공식 소식이 모이는 곳. 블로그 첫 화면이 곧 기관 홈페이지가 되도록 스킨을 만들고 채널을 운영하고 있습니다.",
     made: "홈페이지형 블로그 스킨(PC·모바일), 메뉴 위젯, 블로그 글·썸네일 정기 발행" },
-  { img: "n32.jpg", t: "누리프렌즈 카페 채널 운영", c: "누리플러스", y: "2025", cat: ["channel", "brand"],
-    dig: "캐릭터 카페의 귀여움을 메뉴판·이벤트·카드뉴스까지 이어, 매주 올라가는 채널 콘텐츠로 운영했습니다.",
-    made: "카페 로고·캐릭터, 메뉴판, 어린이날 이벤트, 카드뉴스, 「누리프렌즈 탐험대」 콜라보 비주얼(키키박스 × 누리프렌즈 × 캐다)" },
-  { img: "n33.jpg", t: "아이엠젤리 채널 운영", c: "아이엠젤리 (IAMJELLY)", y: "2024 – 2025", cat: ["channel"],
-    dig: "과일젤리 브랜드의 달콤함을 계절별 콘텐츠와 팝업·기프트 홍보물로 — 채널 아트부터 정기 콘텐츠까지 함께 운영했습니다.",
-    made: "인스타그램·블로그 정기 콘텐츠, 리뷰 카드뉴스, 기프트 시리즈, 팝업 홍보물, 영상 공모전, 유튜브 채널 아트, 신세계 전단" },
-  { img: "n34.jpg", t: "브랜디움 인스타그램 정기 콘텐츠", c: "BRANDiUM (@brandium__official)", y: "2026 · 평일 매일", cat: ["channel"],
-    dig: "평일 오전 9시마다 컨펌된 콘텐츠가 올라가는 정기 운영 체계. 같은 편은 블로그에도 풀어 쓴 글로 함께 쌓아, 한 번 만든 콘텐츠가 두 채널에서 일합니다.",
-    made: "주제 기획, 카드뉴스·모션 카드뉴스·릴스, BGM, 예약 게시, 네이버 블로그 동시 발행" },
   { img: "n35.jpg", t: "한국퍼스널브랜딩신문 미디어 채널", c: "한국퍼스널브랜딩신문 KPBN", y: "2026 · 운영 중", cat: ["channel"],
     dig: "이름값을 기록하는 매체답게, 기사마다 같은 문법의 커버와 썸네일로 채널을 쌓아 갑니다.",
     made: "블로그 스킨·배너, 기사 썸네일, 「이름값 인터뷰」 기사 커버, 세미나 포스터, 보도자료" },
@@ -145,34 +168,12 @@ const WORK = [
   { img: "n39.jpg", t: "MU 조연심 대표 밀착 Vlog", c: "MU", y: "2025", cat: ["video", "channel"],
     dig: "강연장에서 회의실, 출장길까지 — 대표님의 24시간을 따라가며 브랜드의 일상을 콘텐츠로 만들었습니다.",
     made: "브이로그 기획·촬영·편집, 썸네일" },
-
-  { img: 'opera.jpg', t: '2024 「환대」 공연 포스터 & 협찬 제안서', c: '글로벌오페라단 · 한국입양어린이합창단', y: 2024, cat: ['poster', 'print'],
-    dig: '한국 가곡과 오페라가 만나는 무대 — 기와 지붕 위로 번지는 붓의 결로 ‘환대’의 온도를 그렸습니다.',
-    made: '메인 포스터, 공연 리플렛, 협찬 제안서. 2023~2025 시즌 연속 작업.' },
-  { img: 'p_wanju_forum_posters.jpg', t: '완주 AI Growth Summit — 포스터 & 연사 시리즈', c: '특별한 완주 프로젝트', y: 2026, cat: ['poster', 'event'],
-    dig: '“ASK: What’s Next?” — 미래를 묻는 포럼의 질문을 빛나는 오브제 하나로.',
-    made: '메인 포스터, 연사별 포스터 4종, 현수막·자료집으로 확장.' },
-  { img: 'songrim.jpg', t: '2026 인천송림 소공인 성과보고대회', c: '인천송림 소공인특화지원센터', y: 2026, cat: ['event', 'poster'],
-    dig: '한 해 동안 센터와 소공인이 함께 만든 성과를, 하루의 무대에서 한눈에 보여 줘야 했습니다.',
-    made: '키비주얼 포스터, 식순지, 발표·시상 화면, 행사 진행 전반.' },
-  { img: 'mu_opera2025.jpg', t: '2025 「환대」 Welcome to the Opera & Cine Music', c: '글로벌오페라단 · MU', y: 2025, cat: ['poster'],
-    dig: '오페라와 영화음악이 만나는 밤 — 깃털 가면 하나로 극장의 설렘을 담았습니다.',
-    made: '공연 포스터, 출연진 소개 카드, 포토 후기 콘텐츠.' },
-  { img: 'p_disco.jpg', t: '「엄마는 디스코왕」 배우 오디션 공고', c: '공연 기획사', y: '', cat: ['poster'], r: '.8deg',
-    dig: '1990년대 디스코 감성을 핑크·네온과 레트로 TV로 소환.',
-    made: '오디션 공고 상세페이지, SNS 이미지.' },
-  { img: 'indiegame.jpg', t: 'AI 써먹는 인디게임 챌린지 2026', c: '경기콘텐츠진흥원', y: 2026, cat: ['poster', 'event'], r: '.8deg',
-    dig: 'AI로 게임을 만드는 해커톤 — 도트 게임 화면처럼, 보는 순간 참가 버튼을 누르고 싶게.',
-    made: '행사 포스터, X배너, 현수막, 홍보물 일체.' },
   { img: 'mu_itsbranding.jpg', t: 'IT\'S BRANDING — Only One 브랜드를 만나다', c: '『강의 트렌드 2026』 집필진 인터뷰 · MU', y: 2025, cat: ['channel'],
     dig: '책을 함께 쓴 강사 열두 명 — 한 사람에 한 색깔.',
     made: '인터뷰 카드 시리즈 12종, 블로그 인터뷰 연재.' },
   { img: 'p_chulyuk.jpg', t: '출산육아교육협회 캠페인 포스터 시리즈', c: '사단법인 출산육아교육협회', y: 2024, cat: ['poster'],
     dig: '정월대보름부터 환경교육, ESG 한 끼까지 — 캠페인마다 다른 표정, 한 협회의 목소리.',
     made: '캠페인 포스터 5종(달아달아·나도작가·지구를 품다·지구한끼·처음을 품다).' },
-  { img: 'kpbn_bi.jpg', t: '한국퍼스널브랜딩신문 KPBN — BI', c: '한국퍼스널브랜딩신문', y: 2026, cat: ['brand', 'channel'],
-    dig: '사람의 이름값을 기록하는 매체. 신문다운 무게와 퍼스널 브랜딩의 가벼움 사이.',
-    made: '브랜드 아이덴티티(BI) 디자인, 보도자료·칼럼 콘텐츠, 인스타·블로그 채널 운영.' },
   { img: 'p_brandium_logo.jpg', t: '브랜디움 BRANDiUM — BI', c: 'BRANDiUM', y: 2025, cat: ['brand'],
     dig: '누구나 자기 이름으로 무대에 서도록 — i 하나를 느낌표로 세운 이름.',
     made: '워드마크, 흑·백 버전 로고 시스템.' },
@@ -197,12 +198,6 @@ const WORK = [
   { img: 'p_aipbi_logo.jpg', t: 'AI퍼스널브랜딩연구소 — BI', c: 'AI퍼스널브랜딩연구소', y: '', cat: ['brand'],
     dig: 'AI와 사람의 이름이 만나는 자리, 이니셜 하나로.',
     made: '로고 · 컬러 응용 3종.' },
-  { img: 'mu_bookconcert.jpg', t: '『멘탈디자인』 출간기념 북콘서트', c: '임주리 저자 · MU', y: 2025, cat: ['poster', 'event'],
-    dig: '책 표지의 단단한 결을 그대로 초대장으로.',
-    made: '초대 포스터, 행사 운영, 포토 후기.' },
-  { img: 'p_lecturetrend.jpg', t: '『강의 트렌드 2026』 특강 & 출간기념회', c: 'MU · 집필진 12인', y: 2025, cat: ['poster', 'event'],
-    dig: '열두 명의 강사가 한 화면에 — 그래도 복잡하지 않게.',
-    made: '디지털 배너, 행사 홍보물.' },
   { img: 'saemaul_logo.jpg', t: '새마을국수 브랜드 로고', c: '새마을국수', y: 2026, cat: ['brand'],
     dig: '면발이 그리는 ‘새마을’의 ㅅ — 오래된 동네 국숫집의 정을 하나의 모양으로.',
     made: '로고·심볼·컬러 가이드, 포장지와 간판 레터링 시안.' },
@@ -215,9 +210,6 @@ const WORK = [
   { img: 'name_value.jpg', t: '『이름값 경제학』 북트레일러', c: 'MU', y: 2026, cat: ['video'],
     dig: '“이름값은 설명이 아니라 증거로 완성된다” — 책 한 권의 메시지를 1분 영상으로.',
     made: '책 소개 영상(북트레일러) 기획·편집, 모션 그래픽.' },
-  { img: 'p_namevalue_party.jpg', t: '『이름값 경제학』 출간기념회 포스터', c: 'MU', y: 2026, cat: ['poster', 'event'], r: '.8deg',
-    dig: '빨간 책 한 권이 초대장의 주인공.',
-    made: '출간기념회 포스터, 초대 콘텐츠.' },
   { img: 'mu_newyear.jpg', t: '2026 새해 인사 카드 — 붉은 말의 해', c: 'MU', y: 2025, cat: ['channel'], r: '.8deg',
     dig: '달리는 말의 기운을 숫자 2026에 담았습니다.',
     made: '새해 인사 카드, SNS 콘텐츠.' },
@@ -278,11 +270,22 @@ WORK.forEach((w, i) => {
   d.onclick = () => openCase(w);
   grid.append(d);
 });
+// 가로 순서로 배치 (12/1 대표님: 예쁜 것을 위로 — 01·02·03이 첫 줄에 오도록 열마다 돌아가며 담기)
+const ALL = [...grid.querySelectorAll('.w')];
+let NC = 0;
+function lay(force) {
+  const n = innerWidth <= 600 ? 1 : innerWidth <= 1000 ? 2 : 3;
+  if (n === NC && force === false) return; NC = n;
+  grid.classList.add('mz'); grid.innerHTML = '';
+  const cols = [...Array(n)].map(() => { const c = document.createElement('div'); c.className = 'col'; grid.append(c); return c; });
+  ALL.filter((e) => !e.classList.contains('hide')).forEach((e, i) => cols[i % n].append(e));
+}
+lay(); addEventListener('resize', () => lay(false));
 // 필터
 [['all', 'All']].concat(Object.entries(CAT)).forEach(([k, label], i) => {
   const n = k === 'all' ? WORK.length : WORK.filter((w) => w.cat.includes(k)).length;
   const b = document.createElement('button'); b.innerHTML = `${label}<sup>${n}</sup>`; if (!i) b.classList.add('on');
-  b.onclick = () => { F.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); grid.querySelectorAll('.w').forEach((el) => el.classList.toggle('hide', k !== 'all' && !el.dataset.cat.includes(k))); };
+  b.onclick = () => { F.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b)); ALL.forEach((el) => el.classList.toggle('hide', k !== 'all' && !el.dataset.cat.split(' ').includes(k))); lay(); };
   F.append(b);
 });
 // 상세
